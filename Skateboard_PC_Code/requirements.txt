@@ -1,0 +1,4 @@
+numpy
+matplotlib
+asammdf
+# rclpy comes from the ROS2 installation (source /opt/ros/<distro>/setup.bash), not from pip

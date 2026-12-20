@@ -1,0 +1,38 @@
+PATH B, last stage: OPEN-LOOP REPLAY of the driver commands recorded on the SCALEXIO
+(ControlDesk Recorder 1, rec1_006..rec1_008.mf4; existing real-time application Application_001.rta). Not MIL, not HIL: no live link, no feedback to the simulation.
+PATH A (CAN via Bus Manager + Restbus) is blocked by the expired Bus Manager licence.
+
+SKATEBOARD PC (Ubuntu, ROS2, VIRYA skateboard)  - separate from the SCALEXIO, no live link
+(Ethernet and Bus Manager licences are expired; the CSV replay is OFFLINE data only.)
+
+Setup (once), in a NEW folder so nothing of yours is overwritten:
+  mkdir -p ~/dbw_demo && cd ~/dbw_demo    # unzip this folder's files here, copy the rec1_00x.mf4 files here
+  python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && deactivate
+
+A. Convert recordings (venv terminal)
+  source .venv/bin/activate
+  for f in rec1_*.mf4; do echo "== $f"; python3 dspace_test_plots.py --list $f | sed -n '/Contents/,/Not recorded/p'; done
+  python3 mf4_to_skateboard_csv.py <TC01 file>.mf4 --out TC01_skateboard.csv     # peak <= 0.5 m/s, <= 15 deg
+  deactivate
+
+B. ROS2 terminal (venv NOT active)
+  source /opt/ros/<distro>/setup.bash ; export ROS_DOMAIN_ID=5
+  ros2 topic list | grep dbw
+  ps aux | grep -i -E "heartbeat|kuksa|dbw|ros2" | grep -v grep     # nothing else may publish /dbw/auto/*
+  python3 skateboard_dbw_tool.py inspect --log feedback.csv           # read-only
+
+C. Dry runs (nothing is published)
+  python3 skateboard_dbw_tool.py drive --profile steer --fast
+  python3 skateboard_dbw_tool.py drive --profile accel --fast
+  python3 skateboard_dbw_tool.py drive --profile brake --fast
+  python3 skateboard_dbw_tool.py drive --csv TC01_skateboard.csv --fast
+
+D. Armed (operator on the E-stop, WHEELS OFF THE GROUND, wired LAN, Wi-Fi off, type ARM)
+  python3 skateboard_dbw_tool.py drive --profile steer --arm --feedback-log steer_run.csv
+  python3 skateboard_dbw_tool.py drive --profile accel --arm --feedback-log accel_run.csv
+  python3 skateboard_dbw_tool.py drive --profile brake --arm --feedback-log brake_run.csv
+  python3 skateboard_dbw_tool.py drive --csv TC01_skateboard.csv --arm --feedback-log tc01_replay.csv
+
+Limits: hard 1.39 m/s and +-30 deg; defaults 0.5 m/s, 15 deg. Steering sign vs ASM unverified (--steer-sign -1).
+Never bypass the deadman or the arm gates. Tested only against a fake ROS2, never on the real vehicle.
+extras_blocked_by_licence/: SCALEXIO UDP -> ROS2 gateway, for when an Ethernet licence exists.
