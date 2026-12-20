@@ -1,0 +1,35 @@
+PATH B (executed path) - this is what these scripts support.
+  No ConfigurationDesk build in the run: ControlDesk loads the EXISTING Application_001.rta + .sdf from
+  ...\ControlDesk\2026-A\VehicleDynamics_006_SCALEXIO\ at Go Online (an earlier ConfigurationDesk build output;
+  source project not confirmed). No script builds or assigns the processing unit.
+  Keep nothing connected to the DS6101 outputs (it is unknown whether that application drives them).
+  No CAN / Bus Manager / Restbus mapping. ModelDesk plotting and ControlDesk recording run in the SAME run.
+PATH A (conventional CAN path from the report: signal mapping -> Bus Manager CAN + Restbus -> DS6342 -> CAN bus)
+  is BLOCKED by the expired Bus Manager licence; nothing here runs it.
+
+SCALEXIO HOST PC (Windows 10, dSPACE 2026-A, Python 3.12 64-bit)
+Unzip to C:\DemoProject\scripts.  Install once:
+  "C:\Program Files\Python312\python.exe" -m pip install -r requirements.txt
+
+Order of use
+ 1. demo_preflight.py            read-only check of Python, libraries, .sdf/.rta location
+       python demo_preflight.py --sdf <app>.sdf --rta <app>.rta --cd-project "<CD project folder>"
+ 2. ControlDesk Go Online loads the existing Application_001.rta + .sdf (no rebuild) ; ControlDesk: Go Online, Start Measuring
+ 3. dspace_run_checklist.py      guided click sequence TC03 -> TC02 -> TC01, writes run_log.csv
+       python dspace_run_checklist.py --log ..\results\run_log.csv
+ 4. MF4 files are in:
+       C:\Users\HP\Documents\dSPACE\ControlDesk\2026-A\VehicleDynamics_006_SCALEXIO\Experiment_001\Measurement Data\rec1_00x.mf4
+    Copy them out, rename TC01_steering.mf4 / TC02_acceleration.mf4 / TC03_braking.mf4
+ 5. dspace_test_plots.py         plots + summary.csv / summary.md
+       python dspace_test_plots.py --list <file.mf4>      (shows duration, signals, which test it looks like)
+       python dspace_test_plots.py --tc1 TC01_steering.mf4 --tc2 TC02_acceleration.mf4 --tc3 TC03_braking.mf4 --out ..\results
+ 6. mf4_to_skateboard_csv.py     MF4 -> low-speed replay CSV for the skateboard (optional, can also run on Ubuntu)
+
+Recorder note: the current recordings hold only the Driver signals (v_x_Ref, steering, pedals).
+For full plots add v_x_Vehicle_CoG, YawRate_Vehicle_CoG, a_x/a_y_Vehicle_CoG, p_FL_Brake to Recorder 1.
+
+Tools only for ConfigurationDesk automation / documentation (close the GUI first):
+  dspace_cfd_discover.py   read-only discovery
+  dspace_cfd_mapper.py     dry run by default; --apply only in a project COPY
+  dspace_progress_report.py, slx_signal_mapping_analyzer.py   read-only reports
+Never build/load/assign the processing unit from scripts.  HANDOVER.md = full project context.
