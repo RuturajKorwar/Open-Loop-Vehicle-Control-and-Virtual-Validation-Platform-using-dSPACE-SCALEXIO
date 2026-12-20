@@ -1,0 +1,3 @@
+cantools
+pywin32
+# MATLAB R2026a with Simulink for the .m files

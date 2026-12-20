@@ -1,0 +1,128 @@
+[
+  {
+    "id": "A1a",
+    "ftype": "Voltage Out",
+    "block": "APP1_Voltage",
+    "src": [
+      "Driver",
+      "Pos_AccPedal"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "APP1_V"
+    ],
+    "pin": "X1-11",
+    "note": "APP1: 0.5..4.5 V for 0..100 % accelerator pedal"
+  },
+  {
+    "id": "A1b",
+    "ftype": "Voltage Out",
+    "block": "APP2_Voltage",
+    "src": [
+      "Driver",
+      "Pos_AccPedal"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "APP2_V"
+    ],
+    "pin": "X1-12",
+    "note": "APP2: redundant track, half scale of APP1"
+  },
+  {
+    "id": "A2",
+    "ftype": "Multi Bit Out",
+    "block": "BRK_SW",
+    "src": [
+      "Driver",
+      "Pos_BrakePedal"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "BRK_SW"
+    ],
+    "pin": "X1-15",
+    "note": "brake switch: 1 when pedal > 5 % (hysteresis in the model)"
+  },
+  {
+    "id": "A3a",
+    "ftype": "Multi Bit Out",
+    "block": "GEAR_D",
+    "src": [
+      "Driver",
+      "SelectorLever"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "GEAR_D"
+    ],
+    "pin": "X2-20",
+    "note": "1 when SelectorLever == 1 (D)"
+  },
+  {
+    "id": "A3b",
+    "ftype": "Multi Bit Out",
+    "block": "GEAR_R",
+    "src": [
+      "Driver",
+      "SelectorLever"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "GEAR_R"
+    ],
+    "pin": "X2-21",
+    "note": "1 when SelectorLever == -1 (R)"
+  },
+  {
+    "id": "B5",
+    "ftype": "Voltage Out",
+    "block": "BRK_PRESS",
+    "src": [
+      "VehicleDynamics",
+      "p_FL_Brake"
+    ],
+    "cond": [
+      "HIL_Conditioning",
+      "BRK_PRESS_V"
+    ],
+    "pin": "X2-16",
+    "note": "V = 0.5 + 0.04 * p[bar], 0..100 bar"
+  },
+  {
+    "id": "V1",
+    "ftype": "PWM/PFM In",
+    "block": "BRK_ACT_PWM",
+    "src": null,
+    "cond": [
+      "HIL_Monitor",
+      "BRK_ACT_PWM"
+    ],
+    "pin": "X2-07",
+    "note": "monitor only, do NOT feed back into the plant"
+  },
+  {
+    "id": "V2",
+    "ftype": "PWM/PFM In",
+    "block": "STEER_ACT_PWM",
+    "src": null,
+    "cond": [
+      "HIL_Monitor",
+      "STEER_ACT_PWM"
+    ],
+    "pin": "X2-08",
+    "note": "monitor only"
+  },
+  {
+    "id": "V3",
+    "ftype": "Multi Bit In",
+    "block": "STEER_DIR",
+    "src": null,
+    "cond": [
+      "HIL_Monitor",
+      "STEER_DIR"
+    ],
+    "pin": "X2-09",
+    "note": "monitor only"
+  }
+]

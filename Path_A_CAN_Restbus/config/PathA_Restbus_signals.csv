@@ -1,0 +1,11 @@
+message,id_hex,cycle_ms,sender,signal,start_bit,length,signed,scale,offset,min,max,unit,ASM source / note
+VCU_Cmd,0x100,10,VCU,TorqueReq,0,16,True,0.1,0,-3276.8,3276.7,Nm,"VCU output (real node, inspected only)"
+VCU_Cmd,0x100,10,VCU,BrakeReq,16,8,False,0.5,0,0,100,%,"VCU output (real node, inspected only)"
+VCU_Cmd,0x100,10,VCU,SteerReq,24,16,True,0.1,0,-780,780,deg,"VCU output (real node, inspected only)"
+VCU_Cmd,0x100,10,VCU,GearReq,40,4,False,1,0,0,15,,"VCU output: 0 N, 1 D, 2 R, 3 P"
+ESP_Status,0x200,10,ESP_ECU,VehSpeed,0,16,False,0.01,0,0,655.35,km/h,VehicleDynamics v_x_Vehicle_CoG[km|h]
+ESP_Status,0x200,10,ESP_ECU,LongAccel,16,16,True,0.01,0,-327.68,327.67,m/s2,VehicleDynamics a_x_Vehicle_CoG[m|s2]
+ESP_Status,0x200,10,ESP_ECU,LatAccel,32,16,True,0.01,0,-327.68,327.67,m/s2,VehicleDynamics a_y_Vehicle_CoG[m|s2]
+ESP_Status,0x200,10,ESP_ECU,YawRate,48,16,True,0.01,0,-327.68,327.67,deg/s,VehicleDynamics YawRate_Vehicle_CoG[deg|s]
+EPS_Status,0x210,10,EPS_ECU,SteerAngle,0,16,True,0.1,0,-3276.8,3276.7,deg,Driver Angle_SteeringWheel[deg]
+BMS_Status,0x300,100,BMS_ECU,SOC,0,8,False,0.5,0,0,100,%,constant (no battery model in this ASM variant)

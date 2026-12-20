@@ -1,0 +1,83 @@
+VERSION "PathA-draft-1"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: VCU ESP_ECU EPS_ECU BMS_ECU GATEWAY
+
+
+BO_ 256 VCU_Cmd: 8 VCU
+ SG_ GearReq : 40|4@1+ (1,0) [0|15] ""  GATEWAY
+ SG_ SteerReq : 24|16@1- (0.1,0) [-780|780] "deg"  GATEWAY
+ SG_ BrakeReq : 16|8@1+ (0.5,0) [0|100] "%"  GATEWAY
+ SG_ TorqueReq : 0|16@1- (0.1,0) [-3276.8|3276.7] "Nm"  GATEWAY
+
+BO_ 512 ESP_Status: 8 ESP_ECU
+ SG_ YawRate : 48|16@1- (0.01,0) [-327.68|327.67] "deg/s"  VCU
+ SG_ LatAccel : 32|16@1- (0.01,0) [-327.68|327.67] "m/s2"  VCU
+ SG_ LongAccel : 16|16@1- (0.01,0) [-327.68|327.67] "m/s2"  VCU
+ SG_ VehSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h"  VCU
+
+BO_ 528 EPS_Status: 8 EPS_ECU
+ SG_ SteerAngle : 0|16@1- (0.1,0) [-3276.8|3276.7] "deg"  VCU
+
+BO_ 768 BMS_Status: 8 BMS_ECU
+ SG_ SOC : 0|8@1+ (0.5,0) [0|100] "%"  VCU
+
+
+
+
+CM_ BO_ 256 "Path A draft layout from the project report";
+CM_ SG_ 256 GearReq "VCU output: 0 N, 1 D, 2 R, 3 P";
+CM_ SG_ 256 SteerReq "VCU output (real node, inspected only)";
+CM_ SG_ 256 BrakeReq "VCU output (real node, inspected only)";
+CM_ SG_ 256 TorqueReq "VCU output (real node, inspected only)";
+CM_ BO_ 512 "Path A draft layout from the project report";
+CM_ SG_ 512 YawRate "VehicleDynamics YawRate_Vehicle_CoG[deg|s]";
+CM_ SG_ 512 LatAccel "VehicleDynamics a_y_Vehicle_CoG[m|s2]";
+CM_ SG_ 512 LongAccel "VehicleDynamics a_x_Vehicle_CoG[m|s2]";
+CM_ SG_ 512 VehSpeed "VehicleDynamics v_x_Vehicle_CoG[km|h]";
+CM_ BO_ 528 "Path A draft layout from the project report";
+CM_ SG_ 528 SteerAngle "Driver Angle_SteeringWheel[deg]";
+CM_ BO_ 768 "Path A draft layout from the project report";
+CM_ SG_ 768 SOC "constant (no battery model in this ASM variant)";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 512 10;
+BA_ "GenMsgCycleTime" BO_ 528 10;
+BA_ "GenMsgCycleTime" BO_ 768 100;
+
+
+
+
